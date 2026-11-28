@@ -72,11 +72,22 @@ context: |
 
   A PR may skip review only if every file it changes is exempt. Exempt
   files are planning files under openspec/changes/ (including
-  .openspec.yaml) and openspec/specs/, and ordinary documentation other
-  than openspec/product-context.md. A PR may mix these exempt files.
+  .openspec.yaml) and openspec/specs/, and ordinary documentation. A PR
+  may mix these exempt files.
+
+  Ordinary documentation means Markdown and images written only for people
+  to read, such as a README. It does not include these, which need review:
+  openspec/product-context.md, the architecture diagrams it embeds, and
+  files that instruct agents, such as CLAUDE.md, AGENTS.md, SKILL.md and
+  anything under .claude/.
+
+  The review must cover the final changes. If a commit that changes any
+  non-exempt file is added after a review, including a fix for a finding,
+  run the review again before merging.
 
   CI and author-written tests do not replace code review. Record the
-  review level, findings and resolution in the PR description.
+  review level, reviewed commit, findings and resolution in the PR
+  description.
 
   Use high or xhigh review for financial calculations, tenant isolation,
   migrations and security. Use max or ultra only when explicitly requested.
