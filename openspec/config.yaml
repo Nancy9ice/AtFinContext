@@ -60,11 +60,14 @@ context: |
   retain plain kebab-case names.
 
   Code review before merge:
-  No PR is merged until /code-review medium has been run on its branch
-  and every finding has been fixed or explicitly declined with a reason.
+  No PR is merged until /code-review has been run on its branch at the
+  required level (medium at minimum) and every finding has been fixed or
+  explicitly declined with a reason.
 
-  This applies to code, tests, configuration and dependency changes.
-  Documentation-only and OpenSpec-only PRs may skip review.
+  This applies to code, tests, configuration and dependency changes,
+  including changes to openspec/config.yaml. Documentation-only PRs and
+  PRs that only change planning documents under openspec/changes/ or
+  openspec/specs/ may skip review.
 
   CI and author-written tests do not replace code review. Record the
   review level, findings and resolution in the PR description.
@@ -105,7 +108,7 @@ rules:
     - Verify implementation before marking tasks complete.
     - Update task progress after completion.
     - Commit changes after every task completion.
-    - End every implementation change with a task to run /code-review medium on its branch.
+    - "End every implementation change with a task to run /code-review on its branch at the level the review policy requires: medium by default; high or xhigh for financial calculations, tenant isolation, migrations and security; max or ultra only when explicitly requested."
     - Fix or explicitly decline every finding before merge and record the outcome in the PR.
 
 operations:
