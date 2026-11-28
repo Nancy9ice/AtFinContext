@@ -60,20 +60,34 @@ context: |
   retain plain kebab-case names.
 
   Code review before merge:
-  No PR is merged until /code-review has been run on its branch at the
-  required level (medium at minimum) and every finding has been fixed or
-  explicitly declined with a reason.
+  No PR is merged until /code-review <level> has been run on its branch at
+  the required level (medium at minimum) and every finding has been fixed
+  or explicitly declined with a reason. Always give the level in the
+  command, such as /code-review medium or /code-review high. Without one,
+  the last level typed is reused.
 
   This applies to code, tests, configuration and dependency changes,
-  including changes to openspec/config.yaml. Documentation-only PRs and
-  PRs that only change planning documents under openspec/changes/ or
-  openspec/specs/ may skip review.
+  including changes to openspec/config.yaml. Changes to
+  openspec/product-context.md also need review.
+
+  A PR may skip review only if every file it changes is exempt. Exempt
+  files are planning files under openspec/changes/ (including
+  .openspec.yaml) and openspec/specs/, and ordinary documentation other
+  than openspec/product-context.md. A PR may mix these exempt files.
 
   CI and author-written tests do not replace code review. Record the
   review level, findings and resolution in the PR description.
 
   Use high or xhigh review for financial calculations, tenant isolation,
   migrations and security. Use max or ultra only when explicitly requested.
+
+  Mandatory safety rules:
+  - Never fabricate financial records, calculations or integration results.
+  - Never claim an integration works without verifying it.
+  - Preserve source traceability for financial data and investigation
+    findings.
+  - Require appropriate authorization for consequential financial actions.
+  - Preserve backward compatibility unless explicitly approved.
 
 rules:
   proposal:
@@ -108,7 +122,7 @@ rules:
     - Verify implementation before marking tasks complete.
     - Update task progress after completion.
     - Commit changes after every task completion.
-    - "End every implementation change with a task to run /code-review on its branch at the level the review policy requires: medium by default; high or xhigh for financial calculations, tenant isolation, migrations and security; max or ultra only when explicitly requested."
+    - "End every implementation change with a task to run /code-review <level> on its branch, writing the chosen level into the command, such as /code-review high. Follow the review policy: medium by default; high or xhigh for financial calculations, tenant isolation, migrations and security; max or ultra only when explicitly requested."
     - Fix or explicitly decline every finding before merge and record the outcome in the PR.
 
 operations:
@@ -119,9 +133,4 @@ operations:
       - Follow existing project conventions.
       - Implement incrementally without unrelated refactoring.
       - Run relevant tests and report actual results.
-      - Never claim an integration works without verifying it.
-      - Preserve backward compatibility unless explicitly approved.
-      - Never fabricate financial records, calculations or integration results.
-      - Preserve source traceability for financial data and investigation findings.
-      - Require appropriate authorization for consequential financial actions.
 
