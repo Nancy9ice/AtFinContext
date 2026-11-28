@@ -108,15 +108,17 @@ rules:
     - End every implementation change with a task to run /code-review medium on its branch.
     - Fix or explicitly decline every finding before merge and record the outcome in the PR.
 
+operations:
   apply:
-    - Read the relevant specifications and design before implementation.
-    - Read openspec/product-context.md when product context is needed.
-    - Follow existing project conventions.
-    - Implement incrementally without unrelated refactoring.
-    - Run relevant tests and report actual results.
-    - Never claim an integration works without verifying it.
-    - Preserve backward compatibility unless explicitly approved.
-    - Never fabricate financial records, calculations or integration results.
-    - Preserve source traceability for financial data and investigation findings.
-    - Require appropriate authorization for consequential financial actions.
+    guidance:
+      - Read the relevant specifications and design before implementation.
+      - Read openspec/product-context.md when product context is needed.
+      - Follow existing project conventions.
+      - Implement incrementally without unrelated refactoring.
+      - Run relevant tests and report actual results.
+      - Never claim an integration works without verifying it.
+      - Preserve backward compatibility unless explicitly approved.
+      - Never fabricate financial records, calculations or integration results.
+      - Preserve source traceability for financial data and investigation findings.
+      - Require appropriate authorization for consequential financial actions.
 
