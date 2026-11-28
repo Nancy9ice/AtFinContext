@@ -1,0 +1,122 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
+
+context: |
+  AtFinContext is an Atlassian-native, AI-powered financial intelligence
+  application for consulting firms.
+
+  Read openspec/product-context.md for the product requirements,
+  architecture, capabilities, MVP scope and roadmap.
+
+  Preserve the existing architecture and conventions. Inspect the
+  codebase before proposing or implementing changes.
+
+  Git workflow:
+  All file changes must happen on a dedicated git branch, never directly
+  on main. Create the branch from an up-to-date main after confirming
+  that all PRs have been merged.
+
+  Branch prefixes:
+  feat/<name>, fix/<name>, chore/<name>, docs/<name>,
+  refactor/<name>, test/<name>.
+
+  Change folder naming:
+  Every directory under openspec/changes/ must use:
+  yyyy-mm-dd-HH-MM-<change-name>
+
+  Use the system clock when running openspec new change and pass the
+  complete timestamp-prefixed name. Git branches use the plain change
+  name without the timestamp. Capability folders under openspec/specs/
+  retain plain kebab-case names.
+
+  Code review before merge:
+  No PR is merged until /code-review medium has been run on its branch
+  and every finding has been fixed or explicitly declined with a reason.
+
+  This applies to code, tests, configuration and dependency changes.
+  Documentation-only and OpenSpec-only PRs may skip review.
+
+  CI and author-written tests do not replace code review. Record the
+  review level, findings and resolution in the PR description.
+
+  Use high or xhigh review for financial calculations, tenant isolation,
+  migrations and security. Use max or ultra only when explicitly requested.
+
+rules:
+  proposal:
+    - Read openspec/product-context.md.
+    - Keep proposals concise and identify affected existing functionality.
+    - Clearly state scope, dependencies, risks and acceptance criteria.
+    - Identify implications for the existing Forge, Rovo and Teamwork Graph architecture where relevant.
+
+  specs:
+    - Reference openspec/product-context.md and relevant existing specifications.
+    - Write testable functional requirements and scenarios.
+    - Include edge cases, failure handling and tenant isolation.
+    - Specify financial correctness, auditability and security requirements.
+    - Distinguish deterministic financial operations from AI-assisted reasoning.
+    - Define source data, permissions and expected behaviour for integrations.
+
+  design:
+    - Inspect the existing codebase before proposing architecture.
+    - Reuse existing services, models and workflows where possible.
+    - Respect the separation between Forge application services, financial intelligence, Rovo and Teamwork Graph.
+    - Keep financial calculations and reconciliation independent of AI-generated outputs.
+    - Document integration boundaries, data flow, permissions and failure handling.
+    - Avoid unnecessary dependencies and duplicate functionality.
+    - Do not make Teamwork Graph a dependency for core financial calculations.
+    - Consider Forge platform constraints before introducing external infrastructure.
+
+  tasks:
+    - Break implementation into small, verifiable tasks.
+    - Include migrations, integrations and relevant tests.
+    - Include financial correctness, data integrity and security tests.
+    - Test tenant isolation and permission enforcement.
+    - Verify implementation before marking tasks complete.
+    - Update task progress after completion.
+    - Commit changes after every task completion.
+    - End every implementation change with a task to run /code-review medium on its branch.
+    - Fix or explicitly decline every finding before merge and record the outcome in the PR.
+
+  apply:
+    - Read the relevant specifications and design before implementation.
+    - Read openspec/product-context.md when product context is needed.
+    - Follow existing project conventions.
+    - Implement incrementally without unrelated refactoring.
+    - Run relevant tests and report actual results.
+    - Never claim an integration works without verifying it.
+    - Preserve backward compatibility unless explicitly approved.
+    - Never fabricate financial records, calculations or integration results.
+    - Preserve source traceability for financial data and investigation findings.
+    - Require appropriate authorization for consequential financial actions.
+
